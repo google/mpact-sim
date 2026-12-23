@@ -555,7 +555,7 @@ public class MpactBaseCPU : BaseCPU, ICPUWithRegisters,
         var bytes = new byte[count];
         var byte_array_ptr = Marshal.AllocHGlobal(count);
         read_memory(mpact_id, (UInt64) offset, byte_array_ptr, count);
-        Marshal.Copy(value_ptr, bytes, 0, count);
+        Marshal.Copy(byte_array_ptr, bytes, 0, count);
         Marshal.FreeHGlobal(byte_array_ptr);
         return bytes;
     }
